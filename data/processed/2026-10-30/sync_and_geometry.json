@@ -1,0 +1,93 @@
+{
+ "session": "2026-10-30",
+ "trials": {
+  "walking": {
+   "treadmill_trial": "2026-10-30_trial_01",
+   "sync": {
+    "opencap_t0_world": 1793389774.806,
+    "opencap_t0_treadmill_t_rel": 2.1732819080352783,
+    "after_later_video_stamp_s": -0.1940000057220459,
+    "cop_fit_rms_m": 0.022161117771480256,
+    "candidates": [
+     {
+      "after_later_video_stamp_s": -0.20999999999999885,
+      "cop_fit_rms_m": 0.022192606207135982,
+      "step_drift_mismatch_m": 0.012279142340148841
+     },
+     {
+      "after_later_video_stamp_s": 0.9200000000000021,
+      "cop_fit_rms_m": 0.02236542611163652,
+      "step_drift_mismatch_m": 0.020541905586356175
+     }
+    ]
+   },
+   "crossover_s": 0.0
+  },
+  "walking_stomp": {
+   "treadmill_trial": "2026-10-30_trial_03",
+   "sync": {
+    "opencap_t0_world": 1793389910.82,
+    "opencap_t0_treadmill_t_rel": 2.834301710128784,
+    "after_later_video_stamp_s": -0.18000006675720215,
+    "cop_fit_rms_m": 0.015674802170328715,
+    "candidates": [
+     {
+      "after_later_video_stamp_s": -0.17999999999999883,
+      "cop_fit_rms_m": 0.015674802170328715,
+      "step_drift_mismatch_m": 0.009104131616583444
+     }
+    ]
+   },
+   "crossover_s": 0.005
+  },
+  "4_point_ref": {
+   "treadmill_trial": "2026-10-30_trial_04",
+   "sync": {
+    "opencap_t0_world": 1793389972.82,
+    "opencap_t0_treadmill_t_rel": 2.4987549781799316,
+    "after_later_video_stamp_s": 0.8199999332427979,
+    "cop_fit_rms_m": 0.013174776626245097,
+    "candidates": [
+     {
+      "after_later_video_stamp_s": 0.8200000000000021,
+      "cop_fit_rms_m": 0.013174776626245097,
+      "step_drift_mismatch_m": Infinity
+     }
+    ]
+   },
+   "crossover_s": 7.7
+  }
+ },
+ "geometry": {
+  "belt_angle_deg": 0.7823449598605933,
+  "cop_fit_rms_m": 0.0277062135683575,
+  "origins": {
+   "L": {
+    "from_free_torque": [
+     -0.2843933709847671,
+     0.14312995469582193
+    ],
+    "free_torque_sd_Nm": 2.03456964675063,
+    "used": [
+     -0.2843933709847671,
+     0.14312995469582193
+    ]
+   },
+   "R": {
+    "from_free_torque": [
+     -0.3440198141077942,
+     1.2455606397649142
+    ],
+    "free_torque_sd_Nm": 2.023848434364285,
+    "from_cop_fit": [
+     -0.3072560361560249,
+     1.2540195543007597
+    ],
+    "used": [
+     -0.3072560361560249,
+     1.2540195543007597
+    ]
+   }
+  }
+ }
+}
