@@ -1,0 +1,92 @@
+{
+ "constants": {
+  "date": "2026-10-30",
+  "dropped_features": {},
+  "dropped_pressure_cells": {},
+  "insoles": {
+   "L": {
+    "columns": 11,
+    "rows": 31,
+    "serial": "HX210:11.31.M9-DFM-LF S0160",
+    "side": "Left",
+    "total_area_cm2": 150.4
+   },
+   "R": {
+    "columns": 11,
+    "rows": 31,
+    "serial": "HX210:11.31.M9-DFM-RF S0160",
+    "side": "Right",
+    "total_area_cm2": 150.4
+   }
+  },
+  "threshold": 1.0,
+  "units": "psi"
+ },
+ "sides": {
+  "L": {
+   "clock_map": {
+    "a": 1793389415.7922926,
+    "b": 1.000319565759336,
+    "t_world": "a + b * t_x",
+    "t_x": "seconds since the insole's first frame"
+   },
+   "clock_model": {
+    "c0": 1793389415.7922926,
+    "c1": 0.00031956575933607677,
+    "ppm": 319.5657593360768,
+    "trials": 2
+   },
+   "correlation": 0.3622363849281985,
+   "coverage": 1.0,
+   "drift_ppm": 319.5657593360046,
+   "features_file": "xsensor_left_features.csv",
+   "offset_vs_wall_clock_s": 1.5743021965026855,
+   "pairs": {
+    "L grf": {
+     "r": 0.04593797555829397,
+     "rmse_z": 1.38134863408316
+    }
+   },
+   "placement": "model",
+   "pressure_file": "xsensor_left_pressure.csv",
+   "reference": "grf",
+   "rmse_z": 1.38134863408316,
+   "rows": 871,
+   "status": "too little signal to align on its own (weak match (r=0.36, runner-up 0.33; needs r>=0.85 and a clear best peak)); placed with the L insole's clock model from 2 other trial(s)",
+   "written": "2026-11-04T10:31:14"
+  },
+  "R": {
+   "clock_map": {
+    "a": 1793389415.801206,
+    "b": 1.000296683590701,
+    "t_world": "a + b * t_x",
+    "t_x": "seconds since the insole's first frame"
+   },
+   "clock_model": {
+    "c0": 1793389415.801206,
+    "c1": 0.00029668359070106137,
+    "ppm": 296.68359070106135,
+    "trials": 2
+   },
+   "correlation": 0.22790354067495935,
+   "coverage": 1.0,
+   "drift_ppm": 296.6835907010079,
+   "features_file": "xsensor_right_features.csv",
+   "offset_vs_wall_clock_s": 1.5703990459442139,
+   "pairs": {
+    "R grf": {
+     "r": 0.023550391170493595,
+     "rmse_z": 1.3974617052567178
+    }
+   },
+   "placement": "model",
+   "pressure_file": "xsensor_right_pressure.csv",
+   "reference": "grf",
+   "rmse_z": 1.3974617052567178,
+   "rows": 871,
+   "status": "too little signal to align on its own (weak match (r=0.23, runner-up 0.21; needs r>=0.85 and a clear best peak)); placed with the R insole's clock model from 2 other trial(s)",
+   "written": "2026-11-04T10:31:14"
+  }
+ },
+ "source_file": "c:\\Users\\fe2726\\OneDrive - The University of Texas at Austin\\Documents\\_Research\\PhD\\Aim 3\\CLAUDE_ROS\\lab_data\\xsensor\\2026-10-30_trial_01.csv"
+}

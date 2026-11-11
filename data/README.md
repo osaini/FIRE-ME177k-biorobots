@@ -26,6 +26,39 @@ Columns:
 
 Load with `pd.read_pickle(...)`; see `notebooks/load_treadmill.ipynb`.
 
+## raw/treadmill/2026-10-30/
+
+Four trials from the lab recorder, 2026-10-30 (subject "finn", ~78.7 kg from the plates), copied as received. Each folder has:
+
+| File | Contents |
+|---|---|
+| `treadmill_grf.csv` | L/R Fx Fy Fz Mx My Mz at 200 Hz, **raw volts, unfiltered (forces too)**. Scale with the calibration sheet (Fx, Fy 500, Fz 1000 N/V; Mx 800, My 400, Mz 400 N·m/V). |
+| `treadmill_state.csv` | Belt speed and incline, commanded and measured, 20 Hz. |
+| `treadmill_steps.csv` | The treadmill software's per-step log. |
+| `xsensor_{left,right}_features.csv` | Insole load (lbf), COP (`cop_row`, `cop_col`), contact area, IMU; ~75 Hz. |
+| `xsensor_{left,right}_pressure.csv` | Full 235-cell pressure map (psi). |
+| `xsensor_sync.json`, `meta.json`, `fsm_params.json` | Insole-to-treadmill sync, stream info, and prosthesis-controller settings (identical in all trials). |
+
+Every row has `t_world` (Unix s), `t_rel` (s since start) and `t_recv`.
+
+| Trial | Length | What happens | OpenCap trial |
+|---|---|---|---|
+| 01 | 27 s | Walking, 1.0 m/s | `walking` |
+| 02 | 31 s | Belt off, standing, steps off at ~23 s | none |
+| 03 | 29 s | Belt off until ~9 s (stomp at ~5 s), then 1.0 m/s | `walking_stomp` |
+| 04 | 12 s | Belt off, both feet on the left plate (back, then front), then the right plate (front, then back) | `4_point_ref` |
+
+Things to know:
+- **The left plate's Mx carries no COP information.** It's 0.35·Fz + 0.66·Fy (volts) in every trial (R² ≥ 0.997) and doesn't change when the subject moves 0.85 m forward on the plate. The right plate's Mx, both My channels and both Mz channels behave. The converter takes the left foot's fore-aft COP from its insole. Ask Finn about the channel.
+- **Per-row GRF timestamps jitter** (rows come in pairs with repeated stamps; 5-7 ms RMS, up to 96 ms), but no samples are dropped, so time is rebuilt from the sample count.
+- Insole sync to the plates is good on the walking trials (r = 0.99); on 02 and 04 the recorder fell back to a clock model.
+- Insole grid: 31 rows × 11 columns, 8 mm pitch. Row 1 is at the toes, column 1 is medial on both insoles.
+- Insole load under-reads peaks (~750 N vs 870-990 N on the plates): use it for COP and contact, not force.
+
+## raw/opencap/2026-10-30/
+
+The parts of OpenCap session `4a6cf968-…` (same day) that the converter needs: marker `.trc`, kinematics `.mot`, the scaled model, and `sessionMetadata.yaml`. The videos (110 MB) aren't copied; their creation times are in `scripts/converter.py` (`VIDEO_CREATED`).
+
 ## raw/mocap_angles/
 
 Joint angles in degrees at 60 Hz, 45 angles per file (hip, knee, ankle, upper body, trunk, neck, pelvis). These are overground trials, **not** the treadmill trials, and have no `world_time`.
@@ -41,3 +74,5 @@ Joint angles in degrees at 60 Hz, 45 angles per file (hip, knee, ankle, upper bo
 ## processed/
 
 Outputs of `scripts/`, e.g. OpenSim `.mot` GRF files.
+
+`processed/2026-10-30/` (from `python scripts/converter.py 2026-10-30`): per OpenCap trial, `<trial>_grf.mot` on OpenCap's time base and `<trial>_grf.xml` (ExternalLoads for ID: right foot → `calcn_r`, left → `calcn_l`), plus `sync_and_geometry.json` with the time offsets and plate geometry the converter found.

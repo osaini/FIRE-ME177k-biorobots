@@ -1,0 +1,1404 @@
+{
+ "globals": {
+  "W": 85.0,
+  "context_levelground": 0.5,
+  "context_ramp": 9.2,
+  "context_stair": 127.0,
+  "delay": 0.15,
+  "enable_scaling": true
+ },
+ "meta": {
+  "live_edits": 0,
+  "subject": ""
+ },
+ "states": {
+  "Home": {
+   "ankle": {
+    "b": {
+     "options": {
+      "equation": "constant"
+     },
+     "value": 0.5
+    },
+    "k": {
+     "options": {
+      "equation": "constant"
+     },
+     "value": 3.0
+    },
+    "theta_eq": {
+     "options": {
+      "equation": "constant"
+     },
+     "value": 0.0
+    }
+   },
+   "knee": {
+    "b": {
+     "options": {
+      "equation": "constant"
+     },
+     "value": 0.1
+    },
+    "k": {
+     "options": {
+      "equation": "constant"
+     },
+     "value": 3.5
+    },
+    "theta_eq": {
+     "options": {
+      "equation": "constant"
+     },
+     "value": 0.0
+    }
+   }
+  },
+  "Idle": {
+   "ankle": {
+    "b": {
+     "options": {
+      "equation": "constant"
+     },
+     "value": 0.0
+    },
+    "k": {
+     "options": {
+      "equation": "constant"
+     },
+     "value": 0.0
+    },
+    "theta_eq": {
+     "options": {
+      "equation": "constant"
+     },
+     "value": 0.0
+    }
+   },
+   "knee": {
+    "b": {
+     "options": {
+      "equation": "constant"
+     },
+     "value": 0.0
+    },
+    "k": {
+     "options": {
+      "equation": "constant"
+     },
+     "value": 0.0
+    },
+    "theta_eq": {
+     "options": {
+      "equation": "constant"
+     },
+     "value": 0.0
+    }
+   }
+  },
+  "LW_EarlyStance": {
+   "ankle": {
+    "b": {
+     "options": {
+      "equation": "constant"
+     },
+     "value": 0.1
+    },
+    "k": {
+     "options": {
+      "equation": "scaleAnkleStiffnessEqn"
+     },
+     "value": 0.0
+    },
+    "theta_eq": {
+     "options": {
+      "equation": "constant"
+     },
+     "value": 0.0
+    }
+   },
+   "knee": {
+    "b": {
+     "options": {
+      "equation": "constant"
+     },
+     "value": 0.1
+    },
+    "k": {
+     "options": {
+      "equation": "constant"
+     },
+     "value": 3.0
+    },
+    "theta_eq": {
+     "options": {
+      "equation": "constant"
+     },
+     "value": 0.0
+    }
+   }
+  },
+  "LW_LateStance": {
+   "ankle": {
+    "b": {
+     "options": {
+      "equation": "constant"
+     },
+     "value": 0.1
+    },
+    "k": {
+     "options": {
+      "a": 1.0,
+      "b": 0,
+      "equation": "scaleAnkleStiffnessAndContextEqn",
+      "ref": 0.5
+     },
+     "value": 0.0
+    },
+    "theta_eq": {
+     "options": {
+      "C": 1.0,
+      "equation": "scaleOnWeightEqn",
+      "final_value": -15.0,
+      "final_w": 0.2,
+      "initial_value": "previous",
+      "initial_w": 1.0
+     },
+     "value": 0.0
+    }
+   },
+   "knee": {
+    "b": {
+     "options": {
+      "a": 1.0,
+      "b": 2.0,
+      "equation": "constant",
+      "ref": 3.0
+     },
+     "value": 0.1
+    },
+    "k": {
+     "options": {
+      "C": 1.0,
+      "equation": "scaleOnWeightEqn",
+      "final_value": 3.0,
+      "final_w": 0.2,
+      "initial_value": 3.0,
+      "initial_w": 1.0
+     },
+     "value": 0.0
+    },
+    "theta_eq": {
+     "options": {
+      "C": 1.0,
+      "equation": "scaleOnWeightEqn",
+      "final_value": 70.0,
+      "final_w": 0.2,
+      "initial_value": 0.0,
+      "initial_w": 1.0
+     },
+     "value": 0.0
+    }
+   }
+  },
+  "LW_SwingExtension": {
+   "ankle": {
+    "b": {
+     "options": {
+      "equation": "constant"
+     },
+     "value": 0.2
+    },
+    "k": {
+     "options": {
+      "equation": "constant"
+     },
+     "value": 2.5
+    },
+    "theta_eq": {
+     "options": {
+      "equation": "constant"
+     },
+     "value": 0.0
+    }
+   },
+   "knee": {
+    "b": {
+     "options": {
+      "equation": "constant"
+     },
+     "value": 0.4
+    },
+    "k": {
+     "options": {
+      "equation": "constant"
+     },
+     "value": 1.2
+    },
+    "theta_eq": {
+     "options": {
+      "equation": "constant"
+     },
+     "value": 5.0
+    }
+   }
+  },
+  "LW_SwingFlexion": {
+   "ankle": {
+    "b": {
+     "options": {
+      "equation": "constant"
+     },
+     "value": 0.1
+    },
+    "k": {
+     "options": {
+      "equation": "constant"
+     },
+     "value": 3.0
+    },
+    "theta_eq": {
+     "options": {
+      "equation": "constant"
+     },
+     "value": 1.75
+    }
+   },
+   "knee": {
+    "b": {
+     "options": {
+      "equation": "constant"
+     },
+     "value": 0.15
+    },
+    "k": {
+     "options": {
+      "equation": "constant"
+     },
+     "value": 3.0
+    },
+    "theta_eq": {
+     "options": {
+      "equation": "constant"
+     },
+     "value": 70.0
+    }
+   }
+  },
+  "RA_EarlyStance": {
+   "ankle": {
+    "b": {
+     "options": {
+      "equation": "constant"
+     },
+     "value": 0.25
+    },
+    "k": {
+     "options": {
+      "equation": "scaleAnkleStiffnessEqn"
+     },
+     "value": 0.0
+    },
+    "theta_eq": {
+     "options": {
+      "equation": "constant"
+     },
+     "value": 0.0
+    }
+   },
+   "knee": {
+    "b": {
+     "options": {
+      "equation": "constant"
+     },
+     "value": 0.1
+    },
+    "k": {
+     "options": {
+      "a": 0.8,
+      "b": 1.0,
+      "equation": "switchKneeVelocity_scaleOnContextEqn",
+      "minThetaDot": 20.0,
+      "ref": 5.2
+     },
+     "value": 3.0
+    },
+    "theta_eq": {
+     "options": {
+      "equation": "constant"
+     },
+     "value": 0.0
+    }
+   }
+  },
+  "RA_LateStance": {
+   "ankle": {
+    "b": {
+     "options": {
+      "equation": "constant"
+     },
+     "value": 0.1
+    },
+    "k": {
+     "options": {
+      "equation": "scaleAnkleStiffnessEqn"
+     },
+     "value": 0.0
+    },
+    "theta_eq": {
+     "options": {
+      "C": 1.1,
+      "equation": "scaleOnWeightEqn",
+      "final_value": -20.0,
+      "final_w": 0.2,
+      "initial_value": 0.0,
+      "initial_w": 1.0
+     },
+     "value": 0.0
+    }
+   },
+   "knee": {
+    "b": {
+     "options": {
+      "equation": "constant"
+     },
+     "value": 0.1
+    },
+    "k": {
+     "options": {
+      "C": 1.0,
+      "equation": "scaleOnWeightEqn",
+      "final_value": 3.0,
+      "final_w": 0.2,
+      "initial_value": 3.0,
+      "initial_w": 1.0
+     },
+     "value": 0.0
+    },
+    "theta_eq": {
+     "options": {
+      "C": 1.0,
+      "equation": "scaleOnWeightEqn",
+      "final_value": 70.0,
+      "final_w": 0.2,
+      "initial_value": 0.0,
+      "initial_w": 1.0
+     },
+     "value": 0.0
+    }
+   }
+  },
+  "RA_SwingExtension": {
+   "ankle": {
+    "b": {
+     "options": {
+      "equation": "constant"
+     },
+     "value": 0.2
+    },
+    "k": {
+     "options": {
+      "equation": "constant"
+     },
+     "value": 1.5
+    },
+    "theta_eq": {
+     "options": {
+      "equation": "constant"
+     },
+     "value": 2.0
+    }
+   },
+   "knee": {
+    "b": {
+     "options": {
+      "equation": "constant"
+     },
+     "value": 0.25
+    },
+    "k": {
+     "options": {
+      "equation": "constant"
+     },
+     "value": 1.4
+    },
+    "theta_eq": {
+     "options": {
+      "equation": "linearMinMax_scaleOnContextEqn",
+      "maxContext": 12.41,
+      "maxOutput": 80.0,
+      "minContext": 5.2,
+      "minOutput": 5.0
+     },
+     "value": 0.0
+    }
+   }
+  },
+  "RA_SwingFlexion": {
+   "ankle": {
+    "b": {
+     "options": {
+      "equation": "constant"
+     },
+     "value": 0.1
+    },
+    "k": {
+     "options": {
+      "equation": "constant"
+     },
+     "value": 3.0
+    },
+    "theta_eq": {
+     "options": {
+      "equation": "constant"
+     },
+     "value": 2.0
+    }
+   },
+   "knee": {
+    "b": {
+     "options": {
+      "equation": "constant"
+     },
+     "value": 0.15
+    },
+    "k": {
+     "options": {
+      "equation": "constant"
+     },
+     "value": 1.5
+    },
+    "theta_eq": {
+     "options": {
+      "equation": "constant"
+     },
+     "value": 70.0
+    }
+   }
+  },
+  "RD_EarlyStance": {
+   "ankle": {
+    "b": {
+     "options": {
+      "equation": "constant"
+     },
+     "value": 0.25
+    },
+    "k": {
+     "options": {
+      "equation": "scaleAnkleStiffnessEqn"
+     },
+     "value": 0.0
+    },
+    "theta_eq": {
+     "options": {
+      "equation": "constant"
+     },
+     "value": 0.0
+    }
+   },
+   "knee": {
+    "b": {
+     "options": {
+      "a": 0.031,
+      "b": 0.2,
+      "equation": "scaleOnContextEqn",
+      "ref": 5.2
+     },
+     "value": 0.1
+    },
+    "k": {
+     "options": {
+      "equation": "constant"
+     },
+     "value": 3.0
+    },
+    "theta_eq": {
+     "options": {
+      "P": 0.98,
+      "equation": "dampingEqn"
+     },
+     "value": 0.0
+    }
+   }
+  },
+  "RD_LateStance": {
+   "ankle": {
+    "b": {
+     "options": {
+      "equation": "constant"
+     },
+     "value": 0.1
+    },
+    "k": {
+     "options": {
+      "equation": "scaleAnkleStiffnessEqn"
+     },
+     "value": 0.0
+    },
+    "theta_eq": {
+     "options": {
+      "C": 1.0,
+      "equation": "scaleOnWeightEqn",
+      "final_value": -12.0,
+      "final_w": 0.2,
+      "initial_value": 0.0,
+      "initial_w": 1.0
+     },
+     "value": 0.0
+    }
+   },
+   "knee": {
+    "b": {
+     "options": {
+      "a": 0.031,
+      "b": 0.2,
+      "equation": "scaleOnContextEqn",
+      "ref": 5.2
+     },
+     "value": 0.1
+    },
+    "k": {
+     "options": {
+      "C": 1.0,
+      "equation": "scaleOnWeightEqn",
+      "final_value": 2.0,
+      "final_w": 0.2,
+      "initial_value": 3.0,
+      "initial_w": 1.0
+     },
+     "value": 0.0
+    },
+    "theta_eq": {
+     "options": {
+      "C": 1.0,
+      "equation": "scaleOnWeightEqn",
+      "final_value": 60.0,
+      "final_w": 0.2,
+      "initial_value": "previous",
+      "initial_w": 1.0
+     },
+     "value": 0.0
+    }
+   }
+  },
+  "RD_SwingExtension": {
+   "ankle": {
+    "b": {
+     "options": {
+      "equation": "constant"
+     },
+     "value": 0.1
+    },
+    "k": {
+     "options": {
+      "equation": "constant"
+     },
+     "value": 2.4
+    },
+    "theta_eq": {
+     "options": {
+      "equation": "constant"
+     },
+     "value": 3.0
+    }
+   },
+   "knee": {
+    "b": {
+     "options": {
+      "equation": "constant"
+     },
+     "value": 0.15
+    },
+    "k": {
+     "options": {
+      "equation": "constant"
+     },
+     "value": 2.0
+    },
+    "theta_eq": {
+     "options": {
+      "equation": "constant"
+     },
+     "value": 0.0
+    }
+   }
+  },
+  "RD_SwingFlexion": {
+   "ankle": {
+    "b": {
+     "options": {
+      "equation": "constant"
+     },
+     "value": 0.1
+    },
+    "k": {
+     "options": {
+      "equation": "constant"
+     },
+     "value": 2.0
+    },
+    "theta_eq": {
+     "options": {
+      "equation": "constant"
+     },
+     "value": 3.0
+    }
+   },
+   "knee": {
+    "b": {
+     "options": {
+      "equation": "constant"
+     },
+     "value": 0.15
+    },
+    "k": {
+     "options": {
+      "equation": "constant"
+     },
+     "value": 1.2
+    },
+    "theta_eq": {
+     "options": {
+      "equation": "constant"
+     },
+     "value": 60.0
+    }
+   }
+  },
+  "SA_EarlyStance": {
+   "ankle": {
+    "b": {
+     "options": {
+      "equation": "constant"
+     },
+     "value": 0.1
+    },
+    "k": {
+     "options": {
+      "equation": "constant"
+     },
+     "value": 4.0
+    },
+    "theta_eq": {
+     "options": {
+      "C": 1.0,
+      "equation": "scaleOnWeightEqn",
+      "final_value": 0.0,
+      "final_w": 0.5,
+      "initial_value": 15.0,
+      "initial_w": 0.2
+     },
+     "value": 0.0
+    }
+   },
+   "knee": {
+    "b": {
+     "options": {
+      "equation": "constant"
+     },
+     "value": 0.15
+    },
+    "k": {
+     "options": {
+      "C": 1.0,
+      "a": 0.0074,
+      "b": 0.0,
+      "equation": "scaleOnWeightAndContextEqn",
+      "final_value": 4.0,
+      "final_w": 0.5,
+      "initial_value": 3.5,
+      "initial_w": 0.2,
+      "ref": 127.0
+     },
+     "value": 0.0
+    },
+    "theta_eq": {
+     "options": {
+      "C": 1.0,
+      "equation": "scaleOnWeightEqn",
+      "final_value": 1.0,
+      "final_w": 0.5,
+      "initial_value": 55.0,
+      "initial_w": 0.2
+     },
+     "value": 0.0
+    }
+   }
+  },
+  "SA_LateStance": {
+   "ankle": {
+    "b": {
+     "options": {
+      "equation": "constant"
+     },
+     "value": 0.1
+    },
+    "k": {
+     "options": {
+      "equation": "constant"
+     },
+     "value": 4.0
+    },
+    "theta_eq": {
+     "options": {
+      "C": 1.0,
+      "equation": "scaleOnWeightEqn",
+      "final_value": -5.0,
+      "final_w": 0.3,
+      "initial_value": 0.0,
+      "initial_w": 0.8
+     },
+     "value": 0.0
+    }
+   },
+   "knee": {
+    "b": {
+     "options": {
+      "equation": "constant"
+     },
+     "value": 0.15
+    },
+    "k": {
+     "options": {
+      "C": 1.0,
+      "a": 0.0074,
+      "b": 0.0,
+      "equation": "scaleOnWeightAndContextEqn",
+      "final_value": 4.0,
+      "final_w": 0.5,
+      "initial_value": 3.5,
+      "initial_w": 0.2,
+      "ref": 127.0
+     },
+     "value": 0.0
+    },
+    "theta_eq": {
+     "options": {
+      "C": 1.0,
+      "equation": "scaleOnWeightEqn",
+      "final_value": 1.0,
+      "final_w": 0.5,
+      "initial_value": 55.0,
+      "initial_w": 0.2
+     },
+     "value": 0.0
+    }
+   }
+  },
+  "SA_Recover": {
+   "ankle": {
+    "b": {
+     "options": {
+      "equation": "constant"
+     },
+     "value": 0.7
+    },
+    "k": {
+     "options": {
+      "equation": "constant"
+     },
+     "value": 3.0
+    },
+    "theta_eq": {
+     "options": {
+      "equation": "constant"
+     },
+     "value": 0.0
+    }
+   },
+   "knee": {
+    "b": {
+     "options": {
+      "equation": "constant"
+     },
+     "value": 0.3
+    },
+    "k": {
+     "options": {
+      "equation": "constant"
+     },
+     "value": 1.0
+    },
+    "theta_eq": {
+     "options": {
+      "equation": "constant"
+     },
+     "value": 0.0
+    }
+   }
+  },
+  "SA_SwingExtension": {
+   "ankle": {
+    "b": {
+     "options": {
+      "equation": "constant"
+     },
+     "value": 0.2
+    },
+    "k": {
+     "options": {
+      "equation": "constant"
+     },
+     "value": 1.5
+    },
+    "theta_eq": {
+     "options": {
+      "equation": "constant"
+     },
+     "value": 0.0
+    }
+   },
+   "knee": {
+    "b": {
+     "options": {
+      "equation": "constant"
+     },
+     "value": 0.1
+    },
+    "k": {
+     "options": {
+      "equation": "constant"
+     },
+     "value": 0.5
+    },
+    "theta_eq": {
+     "options": {
+      "equation": "constant"
+     },
+     "value": 55.0
+    }
+   }
+  },
+  "SA_SwingFlexion": {
+   "ankle": {
+    "b": {
+     "options": {
+      "equation": "constant"
+     },
+     "value": 0.2
+    },
+    "k": {
+     "options": {
+      "equation": "constant"
+     },
+     "value": 1.5
+    },
+    "theta_eq": {
+     "options": {
+      "equation": "constant"
+     },
+     "value": 20.0
+    }
+   },
+   "knee": {
+    "b": {
+     "options": {
+      "equation": "constant"
+     },
+     "value": 0.15
+    },
+    "k": {
+     "options": {
+      "equation": "constant"
+     },
+     "value": 1.75
+    },
+    "theta_eq": {
+     "options": {
+      "equation": "constant"
+     },
+     "value": 80.0
+    }
+   }
+  },
+  "SD_EarlyStance": {
+   "ankle": {
+    "b": {
+     "options": {
+      "equation": "constant"
+     },
+     "value": 0.2
+    },
+    "k": {
+     "options": {
+      "equation": "constant"
+     },
+     "value": 2.0
+    },
+    "theta_eq": {
+     "options": {
+      "equation": "constant"
+     },
+     "value": 0.0
+    }
+   },
+   "knee": {
+    "b": {
+     "options": {
+      "a": 0.0105,
+      "b": 0.25,
+      "equation": "linearContextEqn",
+      "ref": 127.0
+     },
+     "value": 0.1
+    },
+    "k": {
+     "options": {
+      "equation": "constant"
+     },
+     "value": 0.3
+    },
+    "theta_eq": {
+     "options": {
+      "P": 0.98,
+      "equation": "dampingEqn"
+     },
+     "value": 0.0
+    }
+   }
+  },
+  "SD_LateStance": {
+   "ankle": {
+    "b": {
+     "options": {
+      "equation": "constant"
+     },
+     "value": 0.2
+    },
+    "k": {
+     "options": {
+      "equation": "constant"
+     },
+     "value": 2.0
+    },
+    "theta_eq": {
+     "options": {
+      "equation": "constant"
+     },
+     "value": 0.0
+    }
+   },
+   "knee": {
+    "b": {
+     "options": {
+      "a": 0.0105,
+      "b": 0.25,
+      "equation": "linearContextEqn",
+      "ref": 127.0
+     },
+     "value": 0.1
+    },
+    "k": {
+     "options": {
+      "equation": "constant"
+     },
+     "value": 0.3
+    },
+    "theta_eq": {
+     "options": {
+      "P": 0.98,
+      "equation": "dampingEqn"
+     },
+     "value": 0.0
+    }
+   }
+  },
+  "SD_SwingExtension": {
+   "ankle": {
+    "b": {
+     "options": {
+      "equation": "constant"
+     },
+     "value": 0.2
+    },
+    "k": {
+     "options": {
+      "equation": "constant"
+     },
+     "value": 1.5
+    },
+    "theta_eq": {
+     "options": {
+      "equation": "constant"
+     },
+     "value": 0.0
+    }
+   },
+   "knee": {
+    "b": {
+     "options": {
+      "equation": "constant"
+     },
+     "value": 0.2
+    },
+    "k": {
+     "options": {
+      "equation": "constant"
+     },
+     "value": 1.1
+    },
+    "theta_eq": {
+     "options": {
+      "equation": "constant"
+     },
+     "value": 0.0
+    }
+   }
+  },
+  "SD_SwingFlexion": {
+   "ankle": {
+    "b": {
+     "options": {
+      "equation": "constant"
+     },
+     "value": 0.2
+    },
+    "k": {
+     "options": {
+      "equation": "constant"
+     },
+     "value": 1.5
+    },
+    "theta_eq": {
+     "options": {
+      "equation": "constant"
+     },
+     "value": 0.0
+    }
+   },
+   "knee": {
+    "b": {
+     "options": {
+      "equation": "constant"
+     },
+     "value": 0.1
+    },
+    "k": {
+     "options": {
+      "equation": "constant"
+     },
+     "value": 1.2
+    },
+    "theta_eq": {
+     "options": {
+      "equation": "constant"
+     },
+     "value": 65.0
+    }
+   }
+  },
+  "STS_Sit": {
+   "ankle": {
+    "b": {
+     "options": {
+      "equation": "constant"
+     },
+     "value": 0.0
+    },
+    "k": {
+     "options": {
+      "equation": "constant"
+     },
+     "value": 0.0
+    },
+    "theta_eq": {
+     "options": {
+      "equation": "constant"
+     },
+     "value": 0.0
+    }
+   },
+   "knee": {
+    "b": {
+     "options": {
+      "equation": "constant"
+     },
+     "value": 0.0
+    },
+    "k": {
+     "options": {
+      "equation": "constant"
+     },
+     "value": 0.0
+    },
+    "theta_eq": {
+     "options": {
+      "equation": "constant"
+     },
+     "value": 0.0
+    }
+   }
+  },
+  "STS_Sit_to_Stand": {
+   "ankle": {
+    "b": {
+     "options": {
+      "equation": "constant"
+     },
+     "value": 0.1
+    },
+    "k": {
+     "options": {
+      "equation": "constant"
+     },
+     "value": 4.0
+    },
+    "theta_eq": {
+     "options": {
+      "C": 1,
+      "equation": "scaleOnWeightEqn",
+      "final_value": 0,
+      "final_w": 0.5,
+      "initial_value": "previous",
+      "initial_w": 0.2
+     },
+     "value": 0.0
+    }
+   },
+   "knee": {
+    "b": {
+     "options": {
+      "equation": "constant"
+     },
+     "value": 0.15
+    },
+    "k": {
+     "options": {
+      "C": 1,
+      "equation": "scaleOnWeightEqn",
+      "final_value": 3.5,
+      "final_w": 0.5,
+      "initial_value": "previous",
+      "initial_w": 0.2
+     },
+     "value": 0.0
+    },
+    "theta_eq": {
+     "options": {
+      "C": 1,
+      "equation": "scaleOnWeightEqn",
+      "final_value": 0,
+      "final_w": 0.5,
+      "initial_value": "previous",
+      "initial_w": 0.2
+     },
+     "value": 0.0
+    }
+   }
+  },
+  "STS_Stand": {
+   "ankle": {
+    "b": {
+     "options": {
+      "equation": "constant"
+     },
+     "value": 0.5
+    },
+    "k": {
+     "options": {
+      "equation": "constant"
+     },
+     "value": 3.5
+    },
+    "theta_eq": {
+     "options": {
+      "equation": "constant"
+     },
+     "value": 0.0
+    }
+   },
+   "knee": {
+    "b": {
+     "options": {
+      "equation": "constant"
+     },
+     "value": 0.1
+    },
+    "k": {
+     "options": {
+      "equation": "constant"
+     },
+     "value": 3.5
+    },
+    "theta_eq": {
+     "options": {
+      "equation": "constant"
+     },
+     "value": 0.0
+    }
+   }
+  },
+  "STS_Stand_to_Sit": {
+   "ankle": {
+    "b": {
+     "options": {
+      "equation": "constant"
+     },
+     "value": 0.2
+    },
+    "k": {
+     "options": {
+      "equation": "constant"
+     },
+     "value": 2.0
+    },
+    "theta_eq": {
+     "options": {
+      "P": 0.98,
+      "equation": "dampingEqn"
+     },
+     "value": 0.0
+    }
+   },
+   "knee": {
+    "b": {
+     "options": {
+      "equation": "constant"
+     },
+     "value": 0.3
+    },
+    "k": {
+     "options": {
+      "equation": "constant"
+     },
+     "value": 0.4
+    },
+    "theta_eq": {
+     "options": {
+      "P": 0.98,
+      "equation": "dampingEqn"
+     },
+     "value": 0.0
+    }
+   }
+  }
+ },
+ "transitions": {
+  "LW": {
+   "T1": {
+    "ankle_threshold": 5.5,
+    "minimum_time": 200
+   },
+   "T2": {
+    "low_threshold": 20.0,
+    "minimum_time": 10
+   },
+   "T3": {
+    "knee_vel_gain": 0.6,
+    "knee_vel_threshold": 0.3,
+    "min_knee_vel": 0.0,
+    "minimum_time": 75
+   },
+   "T4": {
+    "high_threshold": 20,
+    "minimum_time": 10
+   }
+  },
+  "RA": {
+   "T1": {
+    "ankle_threshold": 10.0,
+    "knee_threshold": 5.0,
+    "minimum_time": 200
+   },
+   "T2": {
+    "low_threshold": 20,
+    "minimum_time": 10
+   },
+   "T3": {
+    "knee_vel_gain": 0.6,
+    "knee_vel_threshold": 0.3,
+    "min_knee_vel": 0.0,
+    "minimum_time": 75
+   },
+   "T4": {
+    "high_threshold": 20,
+    "minimum_time": 10
+   }
+  },
+  "RD": {
+   "T1": {
+    "ankle_threshold": 6.0,
+    "minimum_time": 200
+   },
+   "T2": {
+    "low_threshold": 20,
+    "minimum_time": 10
+   },
+   "T3": {
+    "knee_vel_gain": 0.6,
+    "knee_vel_threshold": 0.3,
+    "min_knee_vel": 0.0,
+    "minimum_time": 75
+   },
+   "T4": {
+    "high_threshold": 20,
+    "minimum_time": 10
+   }
+  },
+  "SA": {
+   "T1": {
+    "ankle_threshold": 0.0,
+    "high_threshold": 50.0,
+    "knee_threshold": 35.0,
+    "minimum_time": 200
+   },
+   "T2": {
+    "knee_threshold": 25.0,
+    "low_threshold": 20,
+    "minimum_time": 10
+   },
+   "T3": {
+    "knee_vel_gain": 0.6,
+    "knee_vel_threshold": 0.3,
+    "min_knee_vel": 0.0,
+    "minimum_time": 75
+   },
+   "T4": {
+    "high_threshold": 20,
+    "minimum_time": 10
+   }
+  },
+  "SD": {
+   "T1": {
+    "ankle_threshold": 2.0,
+    "high_threshold": 50.0,
+    "minimum_time": 200
+   },
+   "T2": {
+    "low_threshold": 20,
+    "minimum_time": 10
+   },
+   "T3": {
+    "knee_vel_gain": 0.6,
+    "knee_vel_threshold": 0.3,
+    "min_knee_vel": 0.0,
+    "minimum_time": 75
+   },
+   "T4": {
+    "high_threshold": 20,
+    "minimum_time": 10
+   }
+  },
+  "STS": {
+   "T1": {
+    "minimum_time": 50.0,
+    "momentY_threshold": -20.0
+   },
+   "T2": {
+    "ankle_vel_threshold": 5.0,
+    "knee_threshold": 70.0,
+    "knee_vel_threshold": 5.0,
+    "minimum_time": 50.0
+   },
+   "T3": {
+    "minimum_time": 50.0,
+    "minimum_weight": 30.0
+   },
+   "T4": {
+    "knee_threshold": 5,
+    "minimum_time": 50
+   }
+  }
+ }
+}

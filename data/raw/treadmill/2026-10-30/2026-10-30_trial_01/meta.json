@@ -1,0 +1,264 @@
+{
+ "duration_s": 27.081,
+ "format": {
+  "columns": "t_world (POSIX s), t_rel (s since start), t_recv (POSIX s at recorder), then channels",
+  "missing": "empty cell"
+ },
+ "host": "sahm-Precision-5550",
+ "note": "",
+ "start_iso": "2026-10-30T14:49:32.632",
+ "start_world": 1793389772.6327174,
+ "stop_world": 1793389799.7137277,
+ "streams": {
+  "treadmill/grf": {
+   "channels": [
+    "L_Fx",
+    "L_Fy",
+    "L_Fz",
+    "L_Mx",
+    "L_My",
+    "L_Mz",
+    "R_Fx",
+    "R_Fy",
+    "R_Fz",
+    "R_Mx",
+    "R_My",
+    "R_Mz"
+   ],
+   "device": "treadmill",
+   "file": "treadmill_grf.csv",
+   "rate_hz_measured": 200.059,
+   "recv_minus_world_s": {
+    "max": -0.378473,
+    "mean": -0.396552,
+    "min": -0.402084
+   },
+   "rows": 5418,
+   "units": [
+    "V",
+    "V",
+    "V",
+    "V",
+    "V",
+    "V",
+    "V",
+    "V",
+    "V",
+    "V",
+    "V",
+    "V"
+   ]
+  },
+  "treadmill/state": {
+   "channels": [
+    "speed_cmd_r",
+    "speed_cmd_l",
+    "accel_cmd_r",
+    "accel_cmd_l",
+    "incline_cmd",
+    "speed_meas_r",
+    "speed_meas_l",
+    "incline_meas",
+    "connected",
+    "retries",
+    "mode_idx",
+    "sp_position",
+    "sp_target_speed",
+    "sp_delta",
+    "sp_centering",
+    "sp_vrel"
+   ],
+   "device": "treadmill",
+   "file": "treadmill_state.csv",
+   "rate_hz_measured": 20.0,
+   "recv_minus_world_s": {
+    "max": 0.001164,
+    "mean": 0.000468,
+    "min": 0.00019
+   },
+   "rows": 542,
+   "units": [
+    "m/s",
+    "m/s",
+    "m/s2",
+    "m/s2",
+    "deg",
+    "m/s",
+    "m/s",
+    "deg",
+    "",
+    "",
+    "",
+    "",
+    "m/s",
+    "m/s",
+    "",
+    "1/s"
+   ]
+  },
+  "treadmill/steps": {
+   "channels": [
+    "side",
+    "stride_count",
+    "L_peak_fz",
+    "R_peak_fz",
+    "L_prop",
+    "R_prop",
+    "L_pos",
+    "R_pos",
+    "pos_est"
+   ],
+   "device": "treadmill",
+   "file": "treadmill_steps.csv",
+   "rate_hz_measured": 1.756,
+   "recv_minus_world_s": {
+    "max": -0.390856,
+    "mean": -0.395703,
+    "min": -0.401212
+   },
+   "rows": 48,
+   "units": [
+    "",
+    "",
+    "V",
+    "V",
+    "V*s",
+    "V*s",
+    "",
+    "",
+    ""
+   ]
+  },
+  "xsensor/left": {
+   "channels": [
+    "frame",
+    "avg_pressure",
+    "min_pressure",
+    "peak_pressure",
+    "contact_area",
+    "contact_pct",
+    "load",
+    "pressure_std",
+    "cop_row",
+    "cop_col",
+    "qx",
+    "qy",
+    "qz",
+    "qw",
+    "accX",
+    "accY",
+    "accZ",
+    "gyroX",
+    "gyroY",
+    "gyroZ"
+   ],
+   "device": "xsensor",
+   "file": "xsensor_left_features.csv",
+   "rate_hz_measured": 74.90858063122087,
+   "rows": 2029,
+   "sync": {
+    "correlation": 0.9957172414197094,
+    "drift_ppm": 0.0,
+    "offset_vs_wall_clock_s": 1.5136160850524902,
+    "placement": "match",
+    "reference": "grf",
+    "rmse_z": 0.09100292006493638
+   },
+   "units": [
+    "",
+    "psi",
+    "psi",
+    "psi",
+    "cm2",
+    "%",
+    "lbf",
+    "psi",
+    "row",
+    "col",
+    "",
+    "",
+    "",
+    "",
+    "g",
+    "g",
+    "g",
+    "deg/s",
+    "deg/s",
+    "deg/s"
+   ]
+  },
+  "xsensor/right": {
+   "channels": [
+    "frame",
+    "avg_pressure",
+    "min_pressure",
+    "peak_pressure",
+    "contact_area",
+    "contact_pct",
+    "load",
+    "pressure_std",
+    "cop_row",
+    "cop_col",
+    "qx",
+    "qy",
+    "qz",
+    "qw",
+    "accX",
+    "accY",
+    "accZ",
+    "gyroX",
+    "gyroY",
+    "gyroZ"
+   ],
+   "device": "xsensor",
+   "file": "xsensor_right_features.csv",
+   "rate_hz_measured": 74.90858063122087,
+   "rows": 2029,
+   "sync": {
+    "correlation": 0.9931261645117292,
+    "drift_ppm": 0.0,
+    "offset_vs_wall_clock_s": 1.5140581130981445,
+    "placement": "match",
+    "reference": "grf",
+    "rmse_z": 0.11648825996161752
+   },
+   "units": [
+    "",
+    "psi",
+    "psi",
+    "psi",
+    "cm2",
+    "%",
+    "lbf",
+    "psi",
+    "row",
+    "col",
+    "",
+    "",
+    "",
+    "",
+    "g",
+    "g",
+    "g",
+    "deg/s",
+    "deg/s",
+    "deg/s"
+   ]
+  }
+ },
+ "trial": "trial",
+ "xsensor": {
+  "files": {
+   "left": {
+    "features": "xsensor_left_features.csv",
+    "pressure": "xsensor_left_pressure.csv"
+   },
+   "right": {
+    "features": "xsensor_right_features.csv",
+    "pressure": "xsensor_right_pressure.csv"
+   }
+  },
+  "source_file": "2026-10-30_trial_01.csv",
+  "sync_file": "xsensor_sync.json"
+ }
+}

@@ -1,0 +1,92 @@
+{
+ "constants": {
+  "date": "2026-10-30",
+  "dropped_features": {},
+  "dropped_pressure_cells": {},
+  "insoles": {
+   "L": {
+    "columns": 11,
+    "rows": 31,
+    "serial": "HX210:11.31.M9-DFM-LF S0160",
+    "side": "Left",
+    "total_area_cm2": 150.4
+   },
+   "R": {
+    "columns": 11,
+    "rows": 31,
+    "serial": "HX210:11.31.M9-DFM-RF S0160",
+    "side": "Right",
+    "total_area_cm2": 150.4
+   }
+  },
+  "threshold": 1.0,
+  "units": "psi"
+ },
+ "sides": {
+  "L": {
+   "clock_map": {
+    "a": 1793389415.9542248,
+    "b": 1.0,
+    "t_world": "a + b * t_x",
+    "t_x": "seconds since the insole's first frame"
+   },
+   "clock_model": {
+    "c0": 1793389415.7922926,
+    "c1": 0.00031956575933607677,
+    "ppm": 319.5657593360768,
+    "trials": 2
+   },
+   "correlation": 0.994449580283949,
+   "coverage": 1.0,
+   "drift_ppm": 0.0,
+   "features_file": "xsensor_left_features.csv",
+   "offset_vs_wall_clock_s": 1.557224988937378,
+   "pairs": {
+    "L grf": {
+     "r": 0.9944240654437575,
+     "rmse_z": 0.1056024105429643
+    }
+   },
+   "placement": "match",
+   "pressure_file": "xsensor_left_pressure.csv",
+   "reference": "grf",
+   "rmse_z": 0.1056024105429643,
+   "rows": 2201,
+   "status": "ok",
+   "written": "2026-11-04T10:31:13"
+  },
+  "R": {
+   "clock_map": {
+    "a": 1793389415.9515448,
+    "b": 1.0,
+    "t_world": "a + b * t_x",
+    "t_x": "seconds since the insole's first frame"
+   },
+   "clock_model": {
+    "c0": 1793389415.801206,
+    "c1": 0.00029668359070106137,
+    "ppm": 296.68359070106135,
+    "trials": 2
+   },
+   "correlation": 0.9937315713621521,
+   "coverage": 1.0,
+   "drift_ppm": 0.0,
+   "features_file": "xsensor_right_features.csv",
+   "offset_vs_wall_clock_s": 1.5545449256896973,
+   "pairs": {
+    "R grf": {
+     "r": 0.9942900693431432,
+     "rmse_z": 0.10686375116808146
+    }
+   },
+   "placement": "match",
+   "pressure_file": "xsensor_right_pressure.csv",
+   "reference": "grf",
+   "rmse_z": 0.10686375116808146,
+   "rows": 2201,
+   "status": "ok",
+   "written": "2026-11-04T10:31:14"
+  }
+ },
+ "source_file": "c:\\Users\\fe2726\\OneDrive - The University of Texas at Austin\\Documents\\_Research\\PhD\\Aim 3\\CLAUDE_ROS\\lab_data\\xsensor\\2026-10-30_trial_01.csv"
+}
