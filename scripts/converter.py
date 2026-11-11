@@ -30,6 +30,7 @@ to OpenSim's axes at the end.
 
 import json
 import math
+import shutil
 import sys
 from datetime import datetime
 from pathlib import Path
@@ -804,7 +805,10 @@ EXTERNAL_LOADS_XML = """<?xml version="1.0" encoding="UTF-8"?>
 
 
 # Inverse dynamics setup, loadable in the GUI (Tools > Inverse Dynamics > Load)
-# or runnable with `opensim-cmd run-tool`. Paths are relative to this file.
+# or runnable with `opensim-cmd run-tool`. The GUI finds bare file names next
+# to the setup file but not relative paths with folders in them (it shows the
+# motion file in red), so the OpenCap kinematics are copied next to the setup.
+# The GUI ignores model_file and uses the open model; opensim-cmd uses it.
 ID_SETUP_XML = """<?xml version="1.0" encoding="UTF-8"?>
 <OpenSimDocument Version="40000">
 \t<InverseDynamicsTool name="{name}">
@@ -822,16 +826,16 @@ ID_SETUP_XML = """<?xml version="1.0" encoding="UTF-8"?>
 
 
 def write_id_setup(tr, table, loads_path):
-    def rel(p):
-        return Path(p).relative_to(ROOT).as_posix()
-
+    model = SESSION_OPENCAP / "OpenSimData" / "Model" / "LaiUhlrich2022_scaled.osim"
     up = "../" * len(SESSION_OUT.relative_to(ROOT).parts)
+    coords = SESSION_OUT / f"{tr.name}_kinematics.mot"
+    shutil.copyfile(SESSION_OPENCAP / "OpenSimData" / "Kinematics" / f"{tr.name}.mot", coords)
     path = SESSION_OUT / f"{tr.name}_Setup_InverseDynamics.xml"
     path.write_text(
         ID_SETUP_XML.format(
             name=tr.name,
-            model=up + rel(SESSION_OPENCAP / "OpenSimData" / "Model" / "LaiUhlrich2022_scaled.osim"),
-            coords=up + rel(SESSION_OPENCAP / "OpenSimData" / "Kinematics" / f"{tr.name}.mot"),
+            model=up + model.relative_to(ROOT).as_posix(),
+            coords=coords.name,
             loads=loads_path.name,
             t0=table["time"].iloc[0],
             t1=table["time"].iloc[-1],
@@ -843,7 +847,7 @@ def write_id_setup(tr, table, loads_path):
 
 def convert_session():
     SESSION_OUT.mkdir(parents=True, exist_ok=True)
-    for pattern in ("*_grf.mot", "*_grf.xml", "*_Setup_InverseDynamics.xml"):
+    for pattern in ("*_grf.mot", "*_grf.xml", "*_Setup_InverseDynamics.xml", "*_kinematics.mot"):
         for old in SESSION_OUT.glob(pattern):
             old.unlink()
 

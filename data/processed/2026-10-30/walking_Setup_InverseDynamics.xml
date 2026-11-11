@@ -6,7 +6,7 @@
 		<time_range>0.0000 16.3000</time_range>
 		<forces_to_exclude>Muscles</forces_to_exclude>
 		<external_loads_file>walking_grf.xml</external_loads_file>
-		<coordinates_file>../../../data/raw/opencap/2026-10-30/OpenSimData/Kinematics/walking.mot</coordinates_file>
+		<coordinates_file>walking_kinematics.mot</coordinates_file>
 		<lowpass_cutoff_frequency_for_coordinates>6.0</lowpass_cutoff_frequency_for_coordinates>
 		<output_gen_force_file>walking_id.sto</output_gen_force_file>
 	</InverseDynamicsTool>
