@@ -1,0 +1,26 @@
+Ankle at each ExoBoot assistance level, session 2026-11-19
+Body mass for normalizing (no boots): 74.2 kg. Moments are TOTAL (biological + exo).
+Trial order in the session: 150, 100, 50, 0, then shoes (not randomized).
+
+RIGHT ankle (strides: exo_n0 13, exo_00 14, exo_50 13, exo_100 14, exo_150 14)
+  Peak plantarflexion moment (N·m/kg): shoes 1.01  0 0.99  50 0.93  100 0.84  150 0.84
+    trend over levels 0-150: -0.05 N·m/kg per 50 (r = -0.55, p = 1.5e-05)
+    boots alone (shoes -> Exo 0): -0.02 (p = 0.46);  assistance alone (Exo 0 -> Exo 150): -0.15 (-15%, p = 0.003)
+  Push-off plantarflexion angle (deg): shoes 2.26  0 6.89  50 8.45  100 10.34  150 14.00
+    trend over levels 0-150: +2.32 deg per 50 (r = +0.75, p = 4e-11)
+    boots alone (shoes -> Exo 0): +4.63 (p = 3.1e-07);  assistance alone (Exo 0 -> Exo 150): +7.11 (+103%, p = 1.3e-09)
+  Peak ankle power (W/kg): shoes 1.76  0 1.59  50 1.76  100 1.63  150 1.76
+    trend over levels 0-150: +0.04 W/kg per 50 (r = +0.12, p = 0.38)
+    boots alone (shoes -> Exo 0): -0.17 (p = 0.071);  assistance alone (Exo 0 -> Exo 150): +0.17 (+11%, p = 0.32)
+
+LEFT ankle (strides: exo_n0 12, exo_00 14, exo_50 13, exo_100 13, exo_150 13)
+  Peak plantarflexion moment (N·m/kg): shoes 1.22  0 1.09  50 1.06  100 0.99  150 0.95
+    trend over levels 0-150: -0.05 N·m/kg per 50 (r = -0.66, p = 7.8e-08)
+    boots alone (shoes -> Exo 0): -0.13 (p = 9.9e-06);  assistance alone (Exo 0 -> Exo 150): -0.14 (-13%, p = 3.9e-06)
+  Push-off plantarflexion angle (deg): shoes 7.02  0 15.69  50 16.03  100 19.22  150 22.19
+    trend over levels 0-150: +2.25 deg per 50 (r = +0.69, p = 1.1e-08)
+    boots alone (shoes -> Exo 0): +8.67 (p = 4.9e-07);  assistance alone (Exo 0 -> Exo 150): +6.50 (+41%, p = 1.1e-05)
+  Peak ankle power (W/kg): shoes 1.48  0 1.25  50 1.50  100 1.54  150 1.09
+    trend over levels 0-150: -0.04 W/kg per 50 (r = -0.14, p = 0.33)
+    boots alone (shoes -> Exo 0): -0.23 (p = 0.043);  assistance alone (Exo 0 -> Exo 150): -0.16 (-13%, p = 0.19)
+

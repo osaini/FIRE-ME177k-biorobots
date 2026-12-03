@@ -1,0 +1,51 @@
+trial,group,joint,side,rmse_deg,offset_deg,rmse_offset_removed_deg,r,theia_range_deg,frames
+stairs,lower_limb,Hip flexion,right,10.507,-8.37,6.352,0.908,66.72,780
+stairs,lower_limb,Hip flexion,left,10.074,-8.561,5.311,0.936,66.388,780
+stairs,lower_limb,Hip adduction,right,4.995,1.887,4.625,0.432,22.005,780
+stairs,lower_limb,Hip adduction,left,5.673,-0.817,5.614,0.196,20.741,780
+stairs,lower_limb,Hip rotation,right,8.225,4.757,6.71,0.407,17.853,780
+stairs,lower_limb,Hip rotation,left,7.919,1.409,7.793,0.565,21.178,780
+stairs,lower_limb,Knee flexion,right,6.024,-1.068,5.928,0.967,83.018,780
+stairs,lower_limb,Knee flexion,left,5.234,0.306,5.225,0.976,89.963,780
+stairs,lower_limb,Ankle dorsiflexion,right,7.756,-2.187,7.442,0.734,52.005,780
+stairs,lower_limb,Ankle dorsiflexion,left,16.415,-11.881,11.326,0.514,46.553,780
+stairs,other,Ankle inversion / subtalar,right,11.69,-7.618,8.867,-0.179,14.879,780
+stairs,other,Ankle inversion / subtalar,left,22.263,-17.664,13.551,0.218,16.207,780
+stairs,other,Shoulder flexion,right,10.995,4.623,9.976,0.467,14.587,780
+stairs,other,Shoulder flexion,left,4.849,0.957,4.754,0.735,21.799,780
+stairs,other,Shoulder adduction,right,7.201,5.894,4.136,0.275,7.685,780
+stairs,other,Shoulder adduction,left,5.207,3.655,3.709,0.316,6.147,780
+stairs,other,Shoulder rotation,right,26.393,-7.206,25.39,-0.21,31.162,780
+stairs,other,Shoulder rotation,left,17.421,-14.082,10.256,0.509,19.269,780
+stairs,other,Elbow flexion,right,13.314,10.262,8.483,0.408,22.206,780
+stairs,other,Elbow flexion,left,13.501,12.257,5.661,0.569,25.326,780
+stairs,other,Trunk flexion,midline,16.328,15.919,3.633,0.884,19.176,780
+stairs,other,Trunk lateral bend,midline,3.927,-1.92,3.426,0.577,24.663,780
+stairs,other,Trunk axial rotation,midline,5.703,3.141,4.76,0.83,12.709,780
+stairs,other,Pelvis tilt,midline,9.594,-8.592,4.269,-0.142,9.91,780
+stairs,other,Pelvis obliquity,midline,4.073,0.666,4.018,0.366,19.28,780
+ramp,lower_limb,Hip flexion,right,11.498,-9.693,6.186,0.911,67.769,811
+ramp,lower_limb,Hip flexion,left,11.787,-10.039,6.177,0.909,62.647,811
+ramp,lower_limb,Hip adduction,right,6.009,2.833,5.3,0.439,24.616,811
+ramp,lower_limb,Hip adduction,left,6.409,-1.459,6.24,0.208,19.829,811
+ramp,lower_limb,Hip rotation,right,9.089,5.282,7.397,0.579,24.94,811
+ramp,lower_limb,Hip rotation,left,6.733,-1.428,6.58,0.24,25.371,811
+ramp,lower_limb,Knee flexion,right,6.092,-2.171,5.692,0.958,78.701,811
+ramp,lower_limb,Knee flexion,left,4.718,-1.086,4.591,0.971,79.374,811
+ramp,lower_limb,Ankle dorsiflexion,right,7.455,-0.512,7.437,0.646,36.656,811
+ramp,lower_limb,Ankle dorsiflexion,left,10.607,-6.627,8.283,0.597,39.994,811
+ramp,other,Ankle inversion / subtalar,right,13.043,-9.695,8.726,0.205,16.293,811
+ramp,other,Ankle inversion / subtalar,left,11.992,-9.19,7.705,0.291,20.086,811
+ramp,other,Shoulder flexion,right,10.886,4.897,9.723,0.345,25.851,811
+ramp,other,Shoulder flexion,left,5.753,1.815,5.459,0.745,27.802,811
+ramp,other,Shoulder adduction,right,8.184,6.298,5.226,0.164,15.073,811
+ramp,other,Shoulder adduction,left,6.073,2.78,5.399,0.045,13.874,811
+ramp,other,Shoulder rotation,right,20.155,-6.253,19.161,0.519,39.325,811
+ramp,other,Shoulder rotation,left,16.225,-12.383,10.483,0.283,30.482,811
+ramp,other,Elbow flexion,right,10.717,8.259,6.829,0.575,22.766,811
+ramp,other,Elbow flexion,left,12.158,11.456,4.071,0.876,33.982,811
+ramp,other,Trunk flexion,midline,18.223,17.403,5.403,0.553,21.632,811
+ramp,other,Trunk lateral bend,midline,4.723,-0.783,4.657,0.302,24.689,811
+ramp,other,Trunk axial rotation,midline,4.883,2.114,4.402,0.849,32.578,811
+ramp,other,Pelvis tilt,midline,9.693,-8.707,4.259,-0.105,11.427,811
+ramp,other,Pelvis obliquity,midline,4.563,1.047,4.441,-0.069,16.558,811

@@ -71,8 +71,23 @@ Joint angles in degrees at 60 Hz, 45 angles per file (hip, knee, ankle, upper bo
 | `stairs.csv` | 13.4 s | includes a turnaround |
 | `lg_bars.csv` | 10.9 s | tracking glitches around 4.2–6.2 s; NaN gaps |
 
+## raw/opencap_2026-09-25/
+
+OpenCap kinematics (`.mot`, 60 Hz, LaiUhlrich2022 model) for the same overground session as `mocap_angles/`, from OpenCap session `fa6a19e2` (2 iPhones, subject o, recorded 2026-09-25). The full session zip with videos is `OpenCapData_fa6a19e2-..._db07400a-....zip` in Downloads.
+
+- `stair-test-1.mot` is the same trial as `mocap_angles/stairs.csv`. OpenCap t = 0 is Theia3D t = 0.261 s, found from hip and knee cross-correlation; see `scripts/compare_theia_opencap.py`.
+- `ramp-test-2.mot` is the same trial as `mocap_angles/ramp.csv` (Theia3D t = 0.239 s). The session's `ramp-test-1` is a short, separate attempt.
+- No OpenCap trial on this machine matches `levelground`, `sit_stand` or `lg_bars` (best r ≈ 0.8 vs 0.94 for real matches).
+
 ## processed/
 
 Outputs of `scripts/`, e.g. OpenSim `.mot` GRF files.
 
 `processed/2026-10-30/` (from `python scripts/converter.py 2026-10-30`): per OpenCap trial, `<trial>_grf.mot` on OpenCap's time base and `<trial>_grf.xml` (ExternalLoads for ID: right foot → `calcn_r`, left → `calcn_l`), plus `sync_and_geometry.json` with the time offsets and plate geometry the converter found.
+
+- `theia_vs_opencap_stairs/`: ankle-angle RMSE for OpenCap against Theia3D, with the two plots and the synced data (`scripts/compare_theia_opencap.py`).
+- `opencap_vs_theia/`: every joint angle, stairs + ramp: error table, per-joint bars, comparison with published errors, hip overlays (`scripts/opencap_vs_theia_joints.py`).
+- `exo_vs_noexo/`: 2026-11-19, no exo vs exo 150: stride-averaged ankle angle/moment/power with difference panels, per-stride peaks, power analysis (`scripts/exo_vs_noexo.py <session folder>`).
+- `exo_levels/`: 2026-11-19, every assistance level (shoes, 0, 50, 100, 150): per-stride push-off plantarflexion and peak moment, mean ankle angle per level, trend over level (`scripts/exo_levels.py <session folder>`).
+
+Slide-ready copies and the key numbers with references are in `presentation/`.

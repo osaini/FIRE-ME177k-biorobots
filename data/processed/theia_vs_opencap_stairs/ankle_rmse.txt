@@ -1,0 +1,9 @@
+Ankle angle (dorsiflexion): OpenCap vs Theia3D baseline
+Theia3D: stairs.csv
+OpenCap: stair-test-1.mot
+
+Sync: OpenCap t = 0 is Theia3D t = 0.261 s (hip + knee flexion cross-correlation, mean r = 0.947)
+Compared: 780 frames at 60 Hz, Theia3D t = 0.261 to 13.244 s
+
+RMSE right ankle: 7.76 deg   (mean offset, OpenCap - Theia3D: -2.19 deg)
+RMSE left ankle: 16.41 deg   (mean offset, OpenCap - Theia3D: -11.88 deg)

@@ -1,0 +1,7 @@
+side,outcome,unit,exo_n0_mean,exo_n0_sd,exo_150_mean,exo_150_sd,difference,cohens_d,welch_p,strides_needed_per_condition,between_subject_sd_lit,subjects_needed_paired
+right,peak_pf_moment,N·m/kg,1.0093,0.059,0.8369,0.143,-0.1724,-1.5544,0.0006,8.0,0.22,15.0
+right,peak_pf_angle,deg,2.263,1.115,13.9961,2.0791,11.733,6.9566,0.0,2.0,6.4,5.0
+right,peak_power,W/kg,1.7617,0.2118,1.7559,0.5627,-0.0058,-0.0135,0.9717,,0.42,
+left,peak_pf_moment,N·m/kg,1.2181,0.0609,0.9459,0.0648,-0.2722,-4.325,0.0,3.0,0.22,8.0
+left,peak_pf_angle,deg,7.0165,2.8152,22.1865,2.1366,15.17,6.1062,0.0,2.0,6.4,4.0
+left,peak_power,W/kg,1.4821,0.2525,1.0913,0.3005,-0.3908,-1.4031,0.0018,10.0,0.42,12.0

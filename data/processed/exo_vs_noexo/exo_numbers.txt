@@ -1,0 +1,26 @@
+Exo 150 vs. No exo: ankle, session 2026-11-19
+Body mass for normalizing (no boots): 74.2 kg. Moments are TOTAL (biological + exo).
+
+RIGHT ankle: 13 strides (No exo), 14 strides (Exo 150); toe-off at 64% / 65% of stride
+  Peak plantarflexion moment   No exo   1.01 ± 0.06   Exo 150   0.84 ± 0.14 N·m/kg   diff -0.17  d = -1.55  p = 0.00063  -> strides/condition for 80% power: 8; subjects (paired): 15
+  Push-off plantarflexion angle No exo   2.26 ± 1.12   Exo 150  14.00 ± 2.08 deg      diff +11.73  d = +6.96  p = 4.1e-14  -> strides/condition for 80% power: 2; subjects (paired): 5
+  Peak ankle power             No exo   1.76 ± 0.21   Exo 150   1.76 ± 0.56 W/kg     diff -0.01  d = -0.01  p = 0.97  -> strides/condition for 80% power: >1000 (no real difference); subjects (paired): >1000 (no real difference)
+
+LEFT ankle: 12 strides (No exo), 13 strides (Exo 150); toe-off at 63% / 66% of stride
+  Peak plantarflexion moment   No exo   1.22 ± 0.06   Exo 150   0.95 ± 0.06 N·m/kg   diff -0.27  d = -4.33  p = 1.7e-10  -> strides/condition for 80% power: 3; subjects (paired): 8
+  Push-off plantarflexion angle No exo   7.02 ± 2.82   Exo 150  22.19 ± 2.14 deg      diff +15.17  d = +6.11  p = 1.5e-12  -> strides/condition for 80% power: 2; subjects (paired): 4
+  Peak ankle power             No exo   1.48 ± 0.25   Exo 150   1.09 ± 0.30 W/kg     diff -0.39  d = -1.40  p = 0.0018  -> strides/condition for 80% power: 10; subjects (paired): 12
+
+Power analysis assumptions: two-sided, alpha 0.05, 80% power.
+  strides: two-sample t-test on this subject's strides (treats strides as independent).
+  subjects: paired t-test; SD of the change across people taken as the literature
+  between-subject SD (angle 6.4 deg, moment 0.22 N·m/kg, power 0.42 W/kg; sources in
+  BETWEEN_SUBJECT_SD in the script), i.e. a 0.5 correlation between conditions.
+
+Subjects needed for a paired t-test, by effect size
+dz = mean change / SD of the change across people:
+  dz = 0.5: 34 subjects
+  dz = 0.8: 15 subjects
+  dz = 1.0: 10 subjects
+  dz = 1.5: 6 subjects
+  dz = 2.0: 5 subjects
