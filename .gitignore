@@ -7,3 +7,6 @@ node_modules/
 .DS_Store
 Thumbs.db
 opensim.log
+
+# Over GitHub's 100 MB limit; kept as a plain file in the archive
+presentation/FIRE Final Presentation - revised.pptx
